@@ -29,9 +29,16 @@ export const GridDirection: React.FC<GridDirectionProps> = ({
   const parsed = parseInput(input);
 
   return (
-    <Box display="inline-block">
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       {parsed === null && (
-        <Alert severity="error" sx={{ mb: 2 }}>
+        <Alert severity="error" sx={{ mb: 2, width: "100%", maxWidth: 400 }}>
           Invalid input. Use "x,y DIRECTION" with x,y in 0–{size - 1} and
           direction in NORTH|EAST|SOUTH|WEST.
         </Alert>
@@ -62,6 +69,12 @@ export const GridDirection: React.FC<GridDirectionProps> = ({
                       height: 60,
                       textAlign: "center",
                       p: 0,
+                      backgroundColor: isObject
+                        ? "#d32f2f"
+                        : (rowIdx + colIdx) % 2 === 0
+                        ? "#0d47a1"
+                        : "#ffffff",
+                      color: isObject ? "#fff" : "inherit",
                     }}
                   >
                     {isObject && (
@@ -70,8 +83,8 @@ export const GridDirection: React.FC<GridDirectionProps> = ({
                           transform: `rotate(${
                             directionRotation[parsed!.direction]
                           }deg)`,
-                          color: "primary.main",
-                          fontSize: 28,
+                          color: "#fff",
+                          fontSize: 32,
                         }}
                       />
                     )}

@@ -5,7 +5,6 @@ import {
   Stack,
   Autocomplete,
   TextField,
-  Box,
 } from "@mui/material";
 import { generateOptions } from "./utils/helper";
 import { GridDirection } from "./components/GridDirection";
@@ -16,7 +15,15 @@ function App() {
   const options = generateOptions(size);
 
   return (
-    <Container sx={{ py: 4 }}>
+    <Container
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100vh",
+        width: "100%",
+      }}
+    >
       <Stack spacing={2} alignItems="center">
         <Typography variant="h5" textAlign="center">
           Grid Direction ({size}×{size})
@@ -36,10 +43,7 @@ function App() {
           )}
           sx={{ width: 300 }}
         />
-        {/* Center the Grid */}
-        <Box display="flex" justifyContent="center" width="100%">
-          <GridDirection input={value} size={size} />
-        </Box>
+        <GridDirection input={value} size={size} />
       </Stack>
     </Container>
   );
