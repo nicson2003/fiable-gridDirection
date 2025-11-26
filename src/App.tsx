@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import {
+  Container,
+  Typography,
+  Stack,
+  Autocomplete,
+  TextField,
+  Box,
+} from "@mui/material";
+import { generateOptions } from "./utils/helper";
+import { GridDirection } from "./components/GridDirection";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [size] = useState(5);
+  const [value, setValue] = useState("1,1 NORTH");
+  const options = generateOptions(size);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Container sx={{ py: 4 }}>
+      <Stack spacing={2} alignItems="center">
+        <Typography variant="h5" textAlign="center">
+          Grid Direction ({size}×{size})
+        </Typography>
+        <Autocomplete
+          freeSolo
+          options={options}
+          value={value}
+          onChange={(_, newValue) => setValue(newValue || "")}
+          onInputChange={(_, newInputValue) => setValue(newInputValue)}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label={`Input (0–${size - 1},0–${size - 1} DIRECTION)`}
+              fullWidth
+            />
+          )}
+          sx={{ width: 300 }}
+        />
+        {/* Center the Grid */}
+        <Box display="flex" justifyContent="center" width="100%">
+          <GridDirection input={value} size={size} />
+        </Box>
+      </Stack>
+    </Container>
+  );
 }
 
-export default App
+export default App;
